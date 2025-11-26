@@ -8,6 +8,7 @@
     [
       ./hardware-configuration.nix
       ./rstudio.nix
+      <home-manager/nixos>
     ];
 
 #  programs.home-manager.enable = true;
@@ -20,6 +21,7 @@
   networking.hostName = "nixos-claus";
   networking.networkmanager.enable = true;
 
+  home-manager.users.claus = import ./home.nix;
   # Bluetooth
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
@@ -137,7 +139,7 @@
 	neovim #editor
     	accountsservice #For login picture
 	zip #for making zip files
-
+	home-manager
 	(python3.withPackages (python-pkgs: with python-pkgs; [
       pandas
       requests
